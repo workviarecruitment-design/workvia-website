@@ -165,7 +165,7 @@ async function loadJobs() {
             country: job.country || job.location || 'Europa',
             flag: getCountryFlag(job.country || job.location),
             location: job.city || job.location || 'Różne lokalizacje',
-            salary: job.salary_text || formatSalary(job.salary_min, job.salary_max, job.salary_currency, job.hourly_rate),
+            salary: formatJobSalary(job),
             type: formatEmploymentType(job.employment_type),
             experience: formatExperience(job.experience_level),
             tags: getTags(job),
@@ -261,20 +261,22 @@ function getCountryFlag(country) {
     return flags[country] || '🇪🇺';
 }
 
-function formatSalary(min, max, currency, hourlyRate) {
-    const curr = currency || 'EUR';
-    if (hourlyRate) {
-        return `${hourlyRate} ${curr}/godz`;
+function formatJobSalary(job) {
+    const salaryText = job.salary_text?.trim();
+    if (salaryText) {
+        return salaryText
+            .replace(/(\d)\s*(?:€|EUR(?:O)?\b)/giu, '$1 EUR')
+            .replace(/\b(netto|brutto)\b/gi, label => label.toLowerCase())
+            .replace(/\s*(?:\/\s*(?:h\b|godz\b\.?|godzinę(?!\p{L}))|\bza\s+godzinę(?!\p{L}))/giu, ' / godz.')
+            .replace(/\s*(?:\/\s*(?:mies\b\.?|miesiąc\b)|\bza\s+miesiąc\b)/gi, ' / mies.');
     }
-    if (min && max) {
-        return `${min} - ${max} ${curr}`;
-    }
-    if (min) {
-        return `od ${min} ${curr}`;
-    }
-    if (max) {
-        return `do ${max} ${curr}`;
-    }
+
+    const { salary_min: min, salary_max: max, salary_currency: currency, hourly_rate: hourlyRate } = job;
+    const unit = currency || 'EUR';
+    if (hourlyRate) return `${hourlyRate} ${unit} / godz.`;
+    if (min && max) return `${min}–${max} ${unit}`;
+    if (min) return `od ${min} ${unit}`;
+    if (max) return `do ${max} ${unit}`;
     return 'Do uzgodnienia';
 }
 
@@ -301,11 +303,6 @@ function formatExperience(level) {
 
 function getTags(job) {
     const tags = [];
-    
-    // Dodaj typ zatrudnienia
-    if (job.employment_type) {
-        tags.push(formatEmploymentType(job.employment_type));
-    }
     
     // Dodaj opcję zdalną
     if (job.remote_option) {

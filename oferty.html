@@ -881,7 +881,7 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20260505-1"></script>
+    <script src="js/main.js?v=20261204-1"></script>
     <script src="js/cookies.js?v=20260406-1"></script>
     <script src="js/chatbot.js?v=20260406-2"></script>
     <script>
@@ -939,14 +939,13 @@
                     title: job.title,
                     country: job.country || job.location || 'Europa',
                     city: job.city || job.location || 'Różne lokalizacje',
-                    salary: job.salary_text || formatSalary(job.salary_min, job.salary_max, job.salary_currency, job.hourly_rate),
+                    salary: formatJobSalary(job),
                     type: formatEmploymentType(job.employment_type),
                     experience: formatExperience(job.experience_level),
                     description: job.description || '',
                     image: job.image_url || null,
                     created_at: job.created_at || job.published_at || null,
                     tags: [
-                        job.employment_type ? formatEmploymentType(job.employment_type) : null,
                         job.remote_option ? 'Praca zdalna' : null,
                         job.accommodation ? 'Zakwaterowanie' : null,
                         job.language ? `Język: ${job.language}` : null
@@ -1070,13 +1069,6 @@
                 'Portugalia': '🇵🇹', 'Portugal': '🇵🇹'
             };
             return flags[country] || '🇪🇺';
-        }
-        
-        function formatSalary(min, max, currency, hourlyRate) {
-            if (hourlyRate) return `${hourlyRate} ${currency || 'EUR'}/godz`;
-            if (min && max) return `${min} - ${max} ${currency || 'EUR'}`;
-            if (min) return `od ${min} ${currency || 'EUR'}`;
-            return 'Do uzgodnienia';
         }
         
         function formatEmploymentType(type) {
