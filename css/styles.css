@@ -1232,21 +1232,9 @@ button {
 }
 
 .recruiter-3 {
-    grid-column: 1 / 7;
+    grid-column: 4 / 10;
     grid-row: 2 / 3;
     transform: rotate(0.5deg);
-}
-
-.recruiter-4 {
-    grid-column: 7 / 13;
-    grid-row: 2 / 3;
-    transform: rotate(-0.5deg);
-}
-
-.recruiter-5 {
-    grid-column: 4 / 10;
-    grid-row: 3 / 4;
-    transform: rotate(0.8deg);
 }
 
 .recruiter-item:hover {
@@ -1271,19 +1259,10 @@ button {
     }
     
     .recruiter-3 {
-        grid-column: 1 / 4;
+        grid-column: 2 / 6;
         grid-row: 2 / 3;
     }
     
-    .recruiter-4 {
-        grid-column: 4 / 7;
-        grid-row: 2 / 3;
-    }
-
-    .recruiter-5 {
-        grid-column: 2 / 6;
-        grid-row: 3 / 4;
-    }
 }
 
 /* Mobile */
@@ -1295,9 +1274,7 @@ button {
     
     .recruiter-1,
     .recruiter-2,
-    .recruiter-3,
-    .recruiter-4,
-    .recruiter-5 {
+    .recruiter-3 {
         grid-column: 1 / -1;
         grid-row: auto;
         transform: rotate(0deg);
